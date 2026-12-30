@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Store DZ | متجرك الرقمي الشامل</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <script src="https://gstatic.com"></script>
+  <script src="https://gstatic.com"></script>
+  <style>
+    :root {
+      --bg: #0a0a0d; --card: #131318; --card2: #1b1b22;
+      --gold: #f5b942; --gold2: #c98f1d; --text: #f3f4f6;
+      --muted: #9ca3af; --green: #10b981; --red: #ef4444;
+      --border: rgba(245, 185, 66, 0.2);
+    }
+    * { box-sizing: border-box; font-family: 'Cairo', sans-serif; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 80px; }
+    a { text-decoration: none; color: inherit; }
+    header {
+      background: rgba(19, 19, 24, 0.95); border-bottom: 1px solid var(--border);
+      padding: 12px 16px; position: sticky; top: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center; backdrop-filter: blur(8px);
+    }
+    .brand { font-weight: 900; font-size: 1.1rem; color: var(--gold); }
+    .cart-btn {
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: #000; border: none; padding: 8px 14px; border-radius: 10px; font-weight: 800; cursor: pointer;
+    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 16px; }
+    .hero {
+      background: linear-gradient(145deg, var(--card), #1a150b);
+      border: 1px solid var(--border); border-radius: 18px; padding: 24px 18px; text-align: center; margin-bottom: 20px;
+    }
+    .hero h1 { color: var(--gold); font-size: 1.5rem; font-weight: 900; margin-bottom: 8px; }
+    .hero p { color: var(--muted); font-size: 0.92rem; margin-bottom: 16px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+    .btn { padding: 10px 18px; border-radius: 10px; font-weight: 700; cursor: pointer; border: none; font-size: 0.9rem; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold2)); color: #000; }
+    .btn-dark { background: var(--card2); color: var(--text); border: 1px solid var(--border); }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-sm { padding: 6px 12px; font-size: 0.8rem; }
+    .section-title { font-size: 1.2rem; font-weight: 900; color: var(--gold); margin: 20px 0 12px; }
+    .categories { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 10px; margin-bottom: 14px; }
+    .cat-pill { background: var(--card2); border: 1px solid var(--border); color: var(--text); padding: 6px 14px; border-radius: 20px; white-space: nowrap; cursor: pointer; font-size: 0.85rem; }
+    .cat-pill.active { background: var(--gold); color: #000; font-weight: 800; }
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+    .product-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; }
+    .product-img { width: 100%; height: 145px; object-fit: cover; background: #1e1e26; }
+    .product-body { padding: 12px; }
+    .product-title { font-weight: 800; font-size: 1rem; margin-bottom: 4px; }
+    .product-desc { font-size: 0.8rem; color: var(--muted); }
+    .product-footer { display: flex; justify-content: space-between; align-items: center; padding: 0 12px 12px; }
+    .price { color: var(--gold); font-weight: 900; font-size: 1.05rem; }
+    .box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px; margin-bottom: 18px; }
+    input, select { width: 100%; background: var(--card2); border: 1px solid var(--border); color: var(--text); padding: 10px 12px; border-radius: 10px; font-size: 0.9rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.88rem; }
+    th, td { padding: 10px; text-align: right; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    th { color: var(--gold); background: var(--card2); }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85); z-index: 999; overflow-y: auto; padding: 16px; }
+    .modal-content { background: var(--card); border: 1px solid var(--gold); border-radius: 16px; max-width: 520px; margin: 20px auto; padding: 20px; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px; }
+    .close-btn { background: none; border: none; color: var(--muted); font-size: 1.5rem; cursor: pointer; }
+    .pay-choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+    .pay-tab { background: var(--card2); border: 1px solid var(--border); padding: 10px; border-radius: 10px; text-align: center; cursor: pointer; font-weight: 700; font-size: 0.83rem; }
+    .pay-tab.active { border-color: var(--gold); background: rgba(245,185,66,0.15); color: var(--gold); }
+    .gateway-details { background: var(--card2); border: 1px dashed var(--gold); border-radius: 12px; padding: 12px; margin-top: 10px; }
+    .steps-list { background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.3); border-radius: 10px; padding: 10px 12px; margin-top: 10px; font-size: 0.82rem; }
+    .steps-list li { margin-right: 16px; margin-bottom: 4px; }
+    .badge-gold { background: rgba(245,185,66,0.2); color: var(--gold); padding: 3px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">⚡ Digital Store DZ</div>
+  <div style="display:flex; gap:6px; align-items:center;">
+    <a href="vip.html" class="btn btn-dark btn-sm">👑 التجار</a>
+    <a href="affiliate.html" class="btn btn-dark btn-sm">🤝 الوسطاء</a>
+    <button class="cart-btn" onclick="openCart()">🛒 (<span id="cartCount">0</span>)</button>
+  </div>
+</header>
+
+<div class="container">
+  <div class="hero">
+    <h1>متجرك الرقمي الشامل في الجزائر 🇩🇿</h1>
+    <p>⚡ تسليم خلال دقائق ومضمون 100% في 58 ولاية • ألعاب • اشتراكات • CV</p>
+    <div class="hero-actions">
+      <a href="#productsSection" class="btn btn-gold">🛍 تصفح المنتجات</a>
+      <a href="https://instagram.com" target="_blank" class="btn btn-dark">📸 إنستغرام @_digital.store.dz</a>
+    </div>
+  </div>
+
+  <div id="productsSection">
+    <h2 class="section-title">🔥 المنتجات والخدمات</h2>
+    <div class="categories">
+      <button class="cat-pill active" onclick="filterCat('all', this)">الكل</button>
+      <button class="cat-pill" onclick="filterCat('games', this)">🎮 شحن ألعاب</button>
+      <button class="cat-pill" onclick="filterCat('subs', this)">📺 اشتراكات</button>
+      <button class="cat-pill" onclick="filterCat('services', this)">📄 خدمات و CV</button>
+    </div>
+    <div class="products-grid" id="productsGrid"><p style="color:var(--muted);">جاري التحميل...</p></div>
+  </div>
+
+  <!-- عجلة الحظ -->
+  <div class="box" style="margin-top:24px;">
+    <h3 style="color:var(--gold); margin-bottom:6px;">🎡 عجلة الحظ للمشترين</h3>
+    <p style="font-size:0.85rem; color:var(--muted); margin-bottom:10px;">كل طلب = +1 نقطة 🎟 (وطلب 3 منتجات فأكثر = +2 نقاط). اجمع 5 نقاط ودوّر العجلة!</p>
+    <div style="display:flex; justify-content:space-between; background:var(--card2); padding:10px 14px; border-radius:10px; margin-bottom:10px;">
+      <span>نقاطك الحالية:</span>
+      <strong style="color:var(--gold);"><span id="wheelPts">0</span> / 5 نقاط</strong>
+    </div>
+    <div style="display:flex; gap:8px;">
+      <input type="text" id="wheelCodeInput" placeholder="اكتب كود العجلة هنا..." />
+      <button class="btn btn-gold" onclick="redeemWheelCode()">تفعيل</button>
+    </div>
+    <button id="spinWheelBtn" class="btn btn-green" style="width:100%; margin-top:10px; display:none;" onclick="spinWheel()">🎉 مبروك! دوّر العجلة ضرك!</button>
+    <div id="wheelResult" style="margin-top:10px; text-align:center; font-weight:800; color:var(--gold);"></div>
+  </div>
+
+  <!-- مسابقة جيب صحابك -->
+  <div class="box">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <h3 style="color:var(--gold);">🏆 مسابقة جيب صحابك واربح!</h3>
+      <span class="badge-gold" id="contestEndBadge">جاري التحميل...</span>
+    </div>
+    <p style="margin:8px 0; font-size:0.9rem;">🎁 <strong>هدية المسابقة:</strong> <span id="contestPrizeText" style="color:var(--gold);">حساب Netflix أو شحن ألعاب</span></p>
+    <p style="font-size:0.82rem; color:var(--muted);">• أي صاحبك يشري أول مرة ويكتب يوزرك تدي <strong>+1 نقطة ⭐</strong> (و3 منتجات فأكثر <strong>+2 نقاط ⭐⭐</strong>). شرط الفوز: 10 نقاط مؤكدة.</p>
+    <div style="margin:12px 0;">
+      <input type="text" id="refSearchInput" placeholder="ابحث بيوزر إنستغرام تاعك (مثلاً: @ahmed)..." oninput="renderLeaderboard()" />
+    </div>
+    <div id="refSearchResult" style="font-size:0.85rem; margin-bottom:8px; color:var(--green);"></div>
+    <table>
+      <thead><tr><th>الرتبة</th><th>يوزر إنستغرام</th><th>النقاط المؤكدة</th></tr></thead>
+      <tbody id="leaderboardBody"><tr><td colspan="3" style="text-align:center; color:var(--muted);">جاري التحميل...</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- نافذة السلة والطلب -->
+<div class="modal" id="cartModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 style="color:var(--gold);">🛒 إتمام الطلب</h3>
+      <button class="close-btn" onclick="closeCart()">&times;</button>
+    </div>
+    <div id="cartItemsList" style="margin-bottom:12px;"></div>
+        <div style="display:flex; gap:8px; margin-bottom:12px;">
+      <input type="text" id="promoInput" placeholder="كود برومو (اختياري)" />
+      <button class="btn btn-dark" onclick="applyPromo()">تطبيق</button>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:10px; margin-bottom:12px;">
+      <input type="text" id="custName" placeholder="الاسم الكامل أو يوزر إنستغرام تاعك *" required />
+      <input type="text" id="custInfo" placeholder="معلومات الحساب / ID اللعبة / الإيميل للتسليم *" required />
+      <input type="text" id="friendRefInput" placeholder="🎁 يوزر إنستغرام تاع صاحبك اللي بعثك (اختياري)" />
+    </div>
+
+    <label style="font-weight:800; font-size:0.9rem; color:var(--gold);">اختر طريقة الطلب والدفع:</label>
+    <div class="pay-choice">
+      <div class="pay-tab active" id="tabDirect" onclick="setCheckoutMode('direct')">💳 الدفع المباشر (سريع)</div>
+      <div class="pay-tab" id="tabInsta" onclick="setCheckoutMode('insta')">📸 تواصل معنا أولاً في إنستغرام</div>
+    </div>
+
+    <div id="directPaySection">
+      <select id="payGateway" onchange="updateTotals()">
+        <option value="baridimob">BaridiMob (RIP) - بدون رسوم</option>
+        <option value="ccp">CCP / بريد الجزائر - بدون رسوم</option>
+        <option value="flexy">Flexy (فليكسي) - تُضاف +20% رسوم</option>
+      </select>
+      <div class="gateway-details" id="gatewayBox"></div>
+      <ol class="steps-list">
+        <li>انسخ الرقم الفوق وابعت المبلغ الإجمالي بالضبط.</li>
+        <li>صوّر وصل الدفع (<strong>Reçu</strong> / كابتور).</li>
+        <li>اضغط على الزر لتحت لنسخ الفاتورة وتأكيد الطلب، وابعثها في إنستغرام <strong>@_digital.store.dz</strong> مع الوصل.</li>
+      </ol>
+    </div>
+
+    <div style="background:var(--card2); padding:12px; border-radius:10px; margin:12px 0; display:flex; justify-content:space-between; align-items:center;">
+      <span>المجموع النهائي للدفع:</span>
+      <strong style="color:var(--gold); font-size:1.25rem;" id="finalTotalDisplay">0 دج</strong>
+    </div>
+
+    <button class="btn btn-gold" style="width:100%; padding:12px; font-size:1rem;" id="submitOrderBtn" onclick="submitOrder()">
+      📋 تأكيد الطلب ونسخ الفاتورة لإنستغرام
+    </button>
+  </div>
+</div>
+
+<script>
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_https://firebaseapp.com",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_https://appspot.com",
+    messagingSenderId: "YOUR_SENDER_ID",
+    appId: "YOUR_APP_ID"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.firestore();
+
+  let products = [];
+  let cart = JSON.parse(localStorage.getItem('ds_cart') || '[]');
+  let activePromo = null;
+  let checkoutMode = 'direct';
+  let leaderboardData = [];
+  const urlParams = new URLSearchParams(window.location.search);
+  const refAffiliate = urlParams.get('ref') || localStorage.getItem('ds_aff') || '';
+  if (urlParams.get('ref')) localStorage.setItem('ds_aff', urlParams.get('ref'));
+
+  window.onload = () => {
+    updateCartBadge();
+    loadProducts();
+    loadContestInfo();
+    loadLeaderboard();
+    updateWheelUI();
+  };
+
+  async function loadProducts() {
+    const snap = await db.collection('products').get();
+    products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderProducts('all');
+  }
+
+  function filterCat(cat, btn) {
+    document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderProducts(cat);
+  }
+
+  function renderProducts(cat) {
+    const grid = document.getElementById('productsGrid');
+    const filtered = cat === 'all' ? products : products.filter(p => p.category === cat);
+    if (!filtered.length) {
+      grid.innerHTML = '<p style="color:var(--muted);">لا توجد منتجات في هذا القسم حالياً.</p>';
+      return;
+    }
+    grid.innerHTML = filtered.map(p => `
+      <div class="product-card">
+        <div>
+          <img src="${p.image || 'https://placeholder.com'}" class="product-img" alt="${p.name}">
+          <div class="product-body">
+            <div class="product-title">${p.name}</div>
+            <div class="product-desc">${p.desc || 'تسليم فوري ومضمون 100%'}</div>
+          </div>
+        </div>
+        <div class="product-footer">
+          <span class="price">${p.price} دج</span>
+          <button class="btn btn-gold btn-sm" onclick="addToCart('${p.id}')">+ للسلة</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function addToCart(id) {
+    const prod = products.find(p => p.id === id);
+    if (!prod) return;
+    const existing = cart.find(i => i.id === id);
+    if (existing) existing.qty++;
+    else cart.push({ id: prod.id, name: prod.name, price: Number(prod.price), qty: 1 });
+    saveCart();
+    alert('✅ تمت إضافة المنتج للسلة!');
+  }
+
+  function saveCart() {
+    localStorage.setItem('ds_cart', JSON.stringify(cart));
+    updateCartBadge();
+  }
+
+  function updateCartBadge() {
+    document.getElementById('cartCount').innerText = cart.reduce((s, i) => s + i.qty, 0);
+  }
+
+  function openCart() {
+    renderCartItems();
+    updateTotals();
+    document.getElementById('cartModal').style.display = 'block';
+  }
+
+  function closeCart() {
+    document.getElementById('cartModal').style.display = 'none';
+  }
+
+  function renderCartItems() {
+    const box = document.getElementById('cartItemsList');
+    if (!cart.length) {
+      box.innerHTML = '<p style="color:var(--muted); text-align:center;">السلة فارغة حالياً.</p>';
+      return;
+    }
+    box.innerHTML = cart.map((item, idx) => `
+      <div style="display:flex; justify-content:space-between; align-items:center; background:var(--card2); padding:8px 12px; border-radius:8px; margin-bottom:6px;">
+        <div>
+          <strong>${item.name}</strong>
+          <div style="font-size:0.8rem; color:var(--gold);">${item.price} دج × ${item.qty}</div>
+        </div>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <button class="btn btn-dark btn-sm" onclick="changeQty(${idx}, -1)">-</button>
+          <span>${item.qty}</span>
+          <button class="btn btn-dark btn-sm" onclick="changeQty(${idx}, 1)">+</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function changeQty(idx, delta) {
+    cart[idx].qty += delta;
+    if (cart[idx].qty <= 0) cart.splice(idx, 1);
+    saveCart();
+    renderCartItems();
+    updateTotals();
+  }
+
+  async function applyPromo() {
+    const code = document.getElementById('promoInput').value.trim();
+    if (!code) return;
+    const doc = await db.collection('settings').doc('promo').get();
+    if (doc.exists && doc.data().code === code) {
+      activePromo = code;
+      alert('🎉 تم تطبيق كود البرومو (تخفيض 5%)!');
+      updateTotals();
+    } else alert('❌ كود البرومو غير صحيح.');
+  }
+
+  function setCheckoutMode(mode) {
+    checkoutMode = mode;
+    document.getElementById('tabDirect').classList.toggle('active', mode === 'direct');
+    document.getElementById('tabInsta').classList.toggle('active', mode === 'insta');
+    document.getElementById('directPaySection').style.display = mode === 'direct' ? 'block' : 'none';
+    document.getElementById('submitOrderBtn').innerText = mode === 'direct'
+      ? '📋 تأكيد الطلب ونسخ الفاتورة لإنستغرام'
+      : '📸 نسخ الفاتورة والتوجه لإنستغرام';
+    updateTotals();
+  }
+
+  function copyText(txt) {
+    navigator.clipboard.writeText(txt);
+    alert('📋 تم النسخ: ' + txt);
+  }
+
+  function updateTotals() {
+    const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+    let subtotal = cart.reduce((s, i) => s + (i.price * i.qty), 0);
+    let discountRate = totalQty >= 10 ? 0.10 : totalQty >= 5 ? 0.07 : (totalQty >= 3 || activePromo) ? 0.05 : 0;
+    let total = Math.round(subtotal * (1 - discountRate));
+
+    if (checkoutMode === 'direct') {
+      const gw = document.getElementById('payGateway').value;
+      const gwBox = document.getElementById('gatewayBox');
+      if (gw === 'baridimob') {
+        gwBox.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center;"><div><div style="font-size:0.8rem; color:var(--muted);">رقم BaridiMob (RIP):</div><strong style="color:var(--gold);">00799999004187397668</strong></div><button class="btn btn-gold btn-sm" onclick="copyText('00799999004187397668')">نسخ الرقم</button></div><div style="font-size:0.8rem; color:var(--green); margin-top:4px;">✅ بدون أي رسوم</div>`;
+      } else if (gw === 'ccp') {
+        gwBox.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center;"><div><div style="font-size:0.8rem; color:var(--muted);">حساب CCP | Clé:</div><strong style="color:var(--gold);">41873976 | Clé: 16</strong></div><button class="btn btn-gold btn-sm" onclick="copyText('41873976')">نسخ CCP</button></div><div style="font-size:0.8rem; color:var(--green); margin-top:4px;">✅ بدون أي رسوم</div>`;
+      } else if (gw === 'flexy') {
+        total = Math.round(total * 1.20);
+        gwBox.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center;"><div><div style="font-size:0.8rem; color:var(--muted);">رقم Flexy:</div><strong style="color:var(--gold);">0561696103</strong></div><button class="btn btn-gold btn-sm" onclick="copyText('0561696103')">نسخ الرقم</button></div><div style="font-size:0.8rem; color:#fbbf24; margin-top:4px;">⚠️ تم احتساب +20% رسوم الفليكسي تلقائياً</div>`;
+      }
+    }
+    document.getElementById('finalTotalDisplay').innerText = total + ' دج';
+    return { total, totalQty };
+  }
+
+  async function submitOrder() {
+    if (!cart.length) return alert('السلة فارغة!');
+    const custName = document.getElementById('custName').value.trim();
+    const custInfo = document.getElementById('custInfo').value.trim();
+    let friendUser = document.getElementById('friendRefInput').value.trim().toLowerCase();
+    if (!custName || !custInfo) return alert('⚠️ يرجى كتابة اسمك ومعلومات الحساب للتسليم.');
+
+    if (friendUser && !friendUser.startsWith('@')) friendUser = '@' + friendUser;
+        const { total, totalQty } = updateTotals();
+    const gw = checkoutMode === 'direct' ? document.getElementById('payGateway').value.toUpperCase() : 'تواصل إنستغرام أولاً';
+    const itemsText = cart.map(i => `- ${i.name} (x${i.qty})`).join('\n');
+
+    const orderRef = await db.collection('orders').add({
+      customer: custName, deliveryInfo: custInfo, items: cart, totalQty, totalPrice: total,
+      paymentMethod: gw, friendReferrer: friendUser || null, affiliateCode: refAffiliate || null,
+      status: 'pending', createdAt: new Date().toISOString()
+    });
+
+    if (friendUser) {
+      const earnedPts = totalQty >= 3 ? 2 : 1;
+      await db.collection('contest_pending').add({
+        orderId: orderRef.id, referrer: friendUser, buyer: custName, points: earnedPts, totalQty, status: 'pending', createdAt: new Date().toISOString()
+      });
+      const userDocRef = db.collection('contest_users').doc(friendUser);
+      await db.runTransaction(async (t) => {
+        const doc = await t.get(userDocRef);
+        t.set(userDocRef, { username: friendUser, points: (doc.exists ? (doc.data().points || 0) : 0) + earnedPts }, { merge: true });
+      });
+    }
+
+    const invoice = `🛍 *طلب جديد - Digital Store DZ*\n👤 الزبون: ${custName}\n🎯 التسليم: ${custInfo}\n📦 المنتجات:\n${itemsText}\n💳 الدفع: ${gw}\n💰 المجموع: ${total} دج\n${friendUser ? `🎁 إحالة الصديق: ${friendUser}\n` : ''}📸 مرفق وصل الدفع (Reçu)`;
+    navigator.clipboard.writeText(invoice);
+    cart = []; saveCart(); closeCart();
+    alert('✅ تم نسخ الفاتورة بنجاح! سيتم توجيهك لإنستغرام لإرسالها.');
+    window.open('https://instagram.com', '_blank');
+  }
+
+  async function loadContestInfo() {
+    const doc = await db.collection('settings').doc('contest').get();
+    if (doc.exists) {
+      document.getElementById('contestPrizeText').innerText = doc.data().prize || 'جائزة قيمة من المتجر';
+      document.getElementById('contestEndBadge').innerText = 'ينتهي في: ' + (doc.data().endDate || 'نهاية الأسبوع');
+    }
+  }
+
+  function loadLeaderboard() {
+    db.collection('contest_users').orderBy('points', 'desc').onSnapshot(snap => {
+      leaderboardData = snap.docs.map(d => d.data()).filter(u => u.points > 0);
+      renderLeaderboard();
+    });
+  }
+
+  function renderLeaderboard() {
+    const q = document.getElementById('refSearchInput').value.trim().toLowerCase();
+    const resBox = document.getElementById('refSearchResult');
+    const tbody = document.getElementById('leaderboardBody');
+    if (q) {
+      const searchKey = q.startsWith('@') ? q : '@' + q;
+      const foundIdx = leaderboardData.findIndex(u => u.username.toLowerCase() === searchKey);
+      resBox.innerText = foundIdx !== -1
+        ? `✅ اليوزر ${leaderboardData[foundIdx].username} لديه ${leaderboardData[foundIdx].points} نقطة (الرتبة #${foundIdx + 1})`
+        : `ℹ️ لا توجد نقاط مسجلة حالياً لـ ${searchKey}`;
+    } else resBox.innerText = '';
+
+    if (!leaderboardData.length) {
+      tbody.innerHTML = '<tr><td colspan="3" style="text-align:center; color:var(--muted);">لا يوجد مشاركون بعد!</td></tr>';
+      return;
+    }
+    tbody.innerHTML = leaderboardData.slice(0, 15).map((u, i) => `
+      <tr>
+        <td>${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : '#' + (i + 1)}</td>
+        <td style="font-weight:700;">${u.username}</td>
+        <td style="color:var(--gold); font-weight:900;">${u.points} نقطة</td>
+      </tr>
+    `).join('');
+  }
+
+  function updateWheelUI() {
+    const pts = Number(localStorage.getItem('ds_wheel_pts') || 0);
+    document.getElementById('wheelPts').innerText = pts;
+    document.getElementById('spinWheelBtn').style.display = pts >= 5 ? 'block' : 'none';
+  }
+
+  async function redeemWheelCode() {
+    const code = document.getElementById('wheelCodeInput').value.trim().toUpperCase();
+    if (!code) return alert('اكتب الكود أولاً!');
+    const codeRef = db.collection('wheel_codes').doc(code);
+    const doc = await codeRef.get();
+    if (!doc.exists || doc.data().redeemed) return alert('❌ كود غير صحيح أو مستعمل من قبل.');
+    const addPts = Number(doc.data().points || 1);
+    await codeRef.update({ redeemed: true, redeemedAt: new Date().toISOString() });
+    localStorage.setItem('ds_wheel_pts', Number(localStorage.getItem('ds_wheel_pts') || 0) + addPts);
+    document.getElementById('wheelCodeInput').value = '';
+    updateWheelUI();
+    alert(`🎉 مبروك! تمت إضافة +${addPts} نقطة لعجلة الحظ.`);
+  }
+
+  function spinWheel() {
+    let current = Number(localStorage.getItem('ds_wheel_pts') || 0);
+    if (current < 5) return alert('تحتاج 5 نقاط لتدوير العجلة!');
+    localStorage.setItem('ds_wheel_pts', current - 5);
+    updateWheelUI();
+    const prizes = [
+      '😅 حظ أوفر المرة القادمة!',
+      '🏷 مبروك! ربحت كود تخفيض 5%',
+      '🔥 مبروك! ربحت كود تخفيض 10%',
+      '🎁 مبروك! ربحت جائزة عشوائية مفاجئة',
+      '🎨 مبروك! ربحت اشتراك Canva Pro (شهر)',
+      '💎 مبروك! ربحت شحن 100 جوهرة Free Fire أو Netflix'
+    ];
+    const win = prizes[Math.floor(Math.random() * prizes.length)];
+    document.getElementById('wheelResult').innerHTML = `النتيجة: ${win}<br><small style="color:var(--muted);">دير كابتور وابعتها في إنستغرام @_digital.store.dz</small>`;
+  }
+</script>
+</body>
+</html>
